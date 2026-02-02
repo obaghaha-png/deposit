@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Deposit Saldo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f172a;
+  font-family:Arial, sans-serif;
+  color:#fff;
+}
+.box{
+  background:#1e293b;
+  padding:20px;
+  border-radius:12px;
+  width:100%;
+  max-width:360px;
+}
+h2{text-align:center}
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  font-size:14px;
+}
+input,select{
+  background:#334155;
+  color:#fff;
+}
+button{
+  background:#22c55e;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+.salin{
+  background:#38bdf8;
+  margin-top:5px;
+}
+.info{
+  margin-top:15px;
+  background:#020617;
+  padding:10px;
+  border-radius:8px;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>💰 Deposit Saldo</h2>
+
+<input type="text" id="user" placeholder="Username">
+<input type="number" id="nominal" placeholder="Jumlah Deposit">
+
+<select id="metode" onchange="ubahTujuan()">
+  <option value="dana">DANA</option>
+  <option value="gopay">GOPAY</option>
+  <option value="seabank">SeaBank</option>
+</select>
+
+<div class="info" id="tujuan"></div>
+<button class="salin" onclick="salinNomor()">📋 Salin Nomor</button>
+
+<button onclick="kirimWA()">Kirim ke WhatsApp</button>
+</div>
+
+<script>
+let nomorTujuan = "";
+
+function ubahTujuan(){
+  let m = document.getElementById("metode").value;
+  let t = document.getElementById("tujuan");
+
+  if(m === "dana"){
+    nomorTujuan = "085697954627";
+    t.innerHTML = "📱 DANA<br>" + nomorTujuan;
+  }
+  if(m === "gopay"){
+    nomorTujuan = "085697954627";
+    t.innerHTML = "📱 GOPAY<br>" + nomorTujuan;
+  }
+  if(m === "seabank"){
+    nomorTujuan = "901786530021";
+    t.innerHTML = "🏦 SeaBank<br>" + nomorTujuan;
+  }
+}
+ubahTujuan();
+
+function salinNomor(){
+  navigator.clipboard.writeText(nomorTujuan);
+  alert("Nomor berhasil disalin!");
+}
+
+function kirimWA(){
+  let user = document.getElementById("user").value;
+  let nominal = document.getElementById("nominal").value;
+  let metode = document.getElementById("metode").value;
+
+  if(user === "" || nominal === ""){
+    alert("Lengkapi data dulu!");
+    return;
+  }
+
+  let adminWA = "6285697954627"; // ganti kalau perlu
+  let pesan =
+    "Halo Admin, saya mau deposit%0A%0A" +
+    "Username: " + user + "%0A" +
+    "Nominal: " + nominal + "%0A" +
+    "Metode: " + metode + "%0A" +
+    "Tujuan: " + nomorTujuan;
+
+  window.open("https://wa.me/" + adminWA + "?text=" + pesan, "_blank");
+}
+</script>
+
+</body>
+</html>
