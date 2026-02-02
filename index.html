@@ -2,56 +2,79 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Deposit Saldo</title>
+<title>Deposit Saldo VIP</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 body{
   margin:0;
+  padding:0;
   height:100vh;
   display:flex;
   justify-content:center;
   align-items:center;
-  background:#0f172a;
-  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  font-family:Arial,sans-serif;
   color:#fff;
 }
 .box{
   background:#1e293b;
-  padding:20px;
-  border-radius:12px;
-  width:100%;
-  max-width:360px;
+  padding:25px 20px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  text-align:center;
 }
-h2{text-align:center}
-input,select,button{
+h2{
+  margin-bottom:20px;
+  font-size:24px;
+  font-weight:bold;
+}
+select,button{
   width:100%;
-  padding:12px;
-  margin-top:10px;
+  padding:14px;
+  margin-top:12px;
   border:none;
-  border-radius:8px;
-  font-size:14px;
-}
-input,select{
-  background:#334155;
-  color:#fff;
-}
-button{
-  background:#22c55e;
-  color:#000;
+  border-radius:12px;
+  font-size:16px;
   font-weight:bold;
   cursor:pointer;
+  transition:all 0.3s ease;
+}
+select{
+  color:#fff;
+  background:#334155;
+}
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 15px rgba(0,0,0,0.5);
+}
+#tujuan{
+  margin-top:18px;
+  background:#020617;
+  padding:18px;
+  border-radius:12px;
+  font-size:20px;
+  font-weight:bold;
+  min-height:50px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:opacity 0.5s ease;
 }
 .salin{
   background:#38bdf8;
-  margin-top:5px;
+  color:#000;
 }
-.info{
-  margin-top:15px;
-  background:#020617;
-  padding:10px;
-  border-radius:8px;
-  font-size:13px;
+.wa-admin{
+  background:#22c55e;
+  color:#000;
+}
+.wa-channel{
+  background:#25D366;
+  color:#000;
 }
 </style>
 </head>
@@ -59,69 +82,71 @@ button{
 <body>
 
 <div class="box">
-<h2>💰 Deposit Saldo</h2>
+  <h2>💰 Deposit Saldo VIP</h2>
 
-<input type="text" id="user" placeholder="Username">
-<input type="number" id="nominal" placeholder="Jumlah Deposit">
+  <select id="metode" onchange="ubahTujuan()">
+    <option value="dana">DANA</option>
+    <option value="gopay">GOPAY</option>
+    <option value="seabank">SeaBank</option>
+  </select>
 
-<select id="metode" onchange="ubahTujuan()">
-  <option value="dana">DANA</option>
-  <option value="gopay">GOPAY</option>
-  <option value="seabank">SeaBank</option>
-</select>
+  <div class="info" id="tujuan"></div>
 
-<div class="info" id="tujuan"></div>
-<button class="salin" onclick="salinNomor()">📋 Salin Nomor</button>
-
-<button onclick="kirimWA()">Kirim ke WhatsApp</button>
+  <button class="salin" onclick="salinNomor()">📋 Salin Nomor</button>
+  <button class="wa-admin" onclick="kirimWA()">💬 Chat Admin</button>
+  <button class="wa-channel" onclick="bukaSaluran()">📢 Saluran KING WE10👑</button>
 </div>
 
 <script>
 let nomorTujuan = "";
+const tujuanDiv = document.getElementById("tujuan");
 
 function ubahTujuan(){
-  let m = document.getElementById("metode").value;
-  let t = document.getElementById("tujuan");
+  const m = document.getElementById("metode").value;
+  let warna = "#fff";
 
   if(m === "dana"){
-    nomorTujuan = "085697954627";
-    t.innerHTML = "📱 DANA<br>" + nomorTujuan;
+    nomorTujuan = "085697054627";
+    warna = "#3b82f6"; // biru
+    tujuanDiv.innerHTML = "📱 DANA<br>" + nomorTujuan;
   }
   if(m === "gopay"){
-    nomorTujuan = "085697954627";
-    t.innerHTML = "📱 GOPAY<br>" + nomorTujuan;
+    nomorTujuan = "085697054627";
+    warna = "#8b5cf6"; // ungu
+    tujuanDiv.innerHTML = "📱 GOPAY<br>" + nomorTujuan;
   }
   if(m === "seabank"){
     nomorTujuan = "901786530021";
-    t.innerHTML = "🏦 SeaBank<br>" + nomorTujuan;
+    warna = "#f97316"; // oranye
+    tujuanDiv.innerHTML = "🏦 SeaBank<br>" + nomorTujuan;
   }
+
+  // animasi fade
+  tujuanDiv.style.opacity = 0;
+  setTimeout(()=>{tujuanDiv.style.color = warna; tujuanDiv.style.opacity=1;},50);
 }
 ubahTujuan();
 
 function salinNomor(){
   navigator.clipboard.writeText(nomorTujuan);
-  alert("Nomor berhasil disalin!");
+  alert("Nomor tujuan berhasil disalin!");
 }
 
 function kirimWA(){
-  let user = document.getElementById("user").value;
-  let nominal = document.getElementById("nominal").value;
-  let metode = document.getElementById("metode").value;
-
-  if(user === "" || nominal === ""){
-    alert("Lengkapi data dulu!");
-    return;
-  }
-
-  let adminWA = "6285697954627"; // ganti kalau perlu
-  let pesan =
-    "Halo Admin, saya mau deposit%0A%0A" +
-    "Username: " + user + "%0A" +
-    "Nominal: " + nominal + "%0A" +
-    "Metode: " + metode + "%0A" +
+  const metode = document.getElementById("metode").value;
+  const adminWA = "6285697054627";
+  const pesan =
+    "Halo Admin, saya ingin melakukan deposit.%0A" +
+    "Metode: " + metode.toUpperCase() + "%0A" +
     "Tujuan: " + nomorTujuan;
+  window.open("https://wa.me/" + adminWA + "?text=" + pesan,"_blank");
+}
 
-  window.open("https://wa.me/" + adminWA + "?text=" + pesan, "_blank");
+function bukaSaluran(){
+  const saluranWA = "https://whatsapp.com/channel/0029VbC1DZfICVfjOT1VUG2f";
+  // popup terima kasih
+  alert("Terima kasih sudah mengikuti Saluran KING WE10👑!");
+  location.href = saluranWA;
 }
 </script>
 
